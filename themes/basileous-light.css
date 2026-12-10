@@ -1,0 +1,50 @@
+/*
+ * Basileous Light — Waybar palette
+ * https://github.com/afterdamage/basileous-waybar
+ *
+ * Copy this file next to style.css as `basileous.css`.
+ */
+
+/* Base */
+@define-color background         #f8f3f3; /* stained cream */
+@define-color dark_background    #efe7e8;
+@define-color darker_background  #e5dbdc;
+@define-color lighter_background #fffbfb;
+
+@define-color foreground         #1c1415;
+@define-color dark_foreground    #6f6466;
+@define-color light_foreground   #3d3133;
+@define-color bright_foreground  #000000;
+
+@define-color accent             #d6234a;
+@define-color selection          #f2d0d6; /* oxblood */
+@define-color muted              #6f6466;
+
+/* Colours */
+@define-color red                #d6234a; /* blood */
+@define-color yellow             #946500; /* gold */
+@define-color orange             #b84a0a; /* ember */
+@define-color green              #3f7d08; /* absinthe */
+@define-color cyan               #087a75; /* glacier */
+@define-color blue               #1c66cc; /* sapphire */
+@define-color magenta            #c2288a; /* rose */
+@define-color brown              #7a3f1e;
+
+@define-color bright_red         #b01a3c;
+@define-color bright_yellow      #7a5300;
+@define-color bright_green       #336806;
+@define-color bright_cyan        #066461;
+@define-color bright_blue        #7c4ddb; /* amethyst */
+@define-color bright_magenta     #a01f72;
+
+/* Basileous names */
+@define-color stain     @background;
+@define-color oxblood   @selection;
+@define-color blood     @red;
+@define-color gold      @yellow;
+@define-color ember     @orange;
+@define-color absinthe  @green;
+@define-color glacier   @cyan;
+@define-color sapphire  @blue;
+@define-color rose      @magenta;
+@define-color amethyst  @bright_blue;

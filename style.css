@@ -1,0 +1,403 @@
+/*
+ * Basileous for Waybar
+ * https://github.com/afterdamage/basileous-waybar
+ *
+ * Sharp edges, oxblood selection, blood-red accent.
+ * The palette lives in basileous.css — swap that one file to switch
+ * between Basileous Dark and Basileous Light.
+ */
+
+@import "basileous.css";
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font",
+    "Font Awesome 6 Free", monospace;
+  font-size: 13px;
+}
+
+/* ── Bar ───────────────────────────────────────────────────────────── */
+
+window#waybar {
+  background-color: @background;
+  color: @foreground;
+  border-bottom: 1px solid @selection;
+  transition-property: background-color;
+  transition-duration: 0.3s;
+}
+
+window#waybar.bottom {
+  border-bottom: none;
+  border-top: 1px solid @selection;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+window#waybar.empty #window {
+  background-color: transparent;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Tooltips ──────────────────────────────────────────────────────── */
+
+tooltip {
+  background-color: @darker_background;
+  border: 1px solid @accent;
+  border-radius: 0;
+}
+
+tooltip label {
+  color: @foreground;
+  padding: 2px 4px;
+}
+
+/* ── Workspaces ────────────────────────────────────────────────────── */
+
+#workspaces,
+#tags {
+  margin: 0;
+  padding: 0;
+}
+
+#workspaces button,
+#tags button {
+  padding: 0 9px;
+  margin: 0;
+  background-color: transparent;
+  color: @muted;
+  border-radius: 0;
+  /* GTK paints its own button shadow on hover; neutralise it. */
+  box-shadow: inset 0 -2px transparent;
+  text-shadow: none;
+  transition: none;
+}
+
+#workspaces button:hover,
+#tags button:hover {
+  background: @lighter_background;
+  color: @foreground;
+  box-shadow: inset 0 -2px @muted;
+}
+
+#workspaces button.active,
+#workspaces button.focused,
+#tags button.focused {
+  background-color: @selection;
+  color: @bright_foreground;
+  box-shadow: inset 0 -2px @accent;
+}
+
+#workspaces button.occupied,
+#tags button.occupied {
+  color: @light_foreground;
+}
+
+#workspaces button.empty {
+  color: @muted;
+}
+
+#workspaces button.urgent,
+#tags button.urgent {
+  background-color: @accent;
+  color: @background;
+  box-shadow: none;
+}
+
+#workspaces button.special {
+  color: @bright_blue;
+}
+
+#workspaces button.persistent {
+  color: @dark_foreground;
+}
+
+#submap,
+#mode {
+  padding: 0 10px;
+  background-color: @accent;
+  color: @background;
+  font-weight: bold;
+}
+
+/* ── Window title ──────────────────────────────────────────────────── */
+
+#window,
+#taskbar {
+  padding: 0 12px;
+  color: @light_foreground;
+}
+
+#taskbar button {
+  padding: 0 6px;
+  border-radius: 0;
+  box-shadow: inset 0 -2px transparent;
+}
+
+#taskbar button:hover {
+  background-color: @lighter_background;
+}
+
+#taskbar button.active {
+  background-color: @selection;
+  box-shadow: inset 0 -2px @accent;
+}
+
+/* ── Modules ───────────────────────────────────────────────────────── */
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight,
+#network,
+#bluetooth,
+#pulseaudio,
+#wireplumber,
+#custom-media,
+#mpris,
+#tray,
+#idle_inhibitor,
+#power-profiles-daemon,
+#privacy,
+#language,
+#keyboard-state,
+#scratchpad,
+#systemd-failed-units,
+#gamemode,
+#upower,
+#cava,
+#custom-power,
+#custom-updates,
+#custom-notification {
+  padding: 0 10px;
+  margin: 0;
+  color: @foreground;
+  background-color: transparent;
+}
+
+/* Sharp oxblood separators between modules on the right. */
+.modules-right > widget > * {
+  border-left: 1px solid @selection;
+}
+
+.modules-right > widget:first-child > * {
+  border-left: none;
+}
+
+#clock {
+  color: @bright_foreground;
+  font-weight: bold;
+}
+
+#cpu {
+  color: @green;
+}
+
+#memory {
+  color: @magenta;
+}
+
+#disk {
+  color: @brown;
+}
+
+#temperature {
+  color: @orange;
+}
+
+#temperature.critical {
+  background-color: @red;
+  color: @background;
+}
+
+#backlight {
+  color: @yellow;
+}
+
+#network {
+  color: @blue;
+}
+
+#network.disconnected,
+#network.disabled {
+  color: @muted;
+}
+
+#bluetooth {
+  color: @blue;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @muted;
+}
+
+#bluetooth.connected {
+  color: @cyan;
+}
+
+#pulseaudio,
+#wireplumber {
+  color: @bright_blue;
+}
+
+#pulseaudio.muted,
+#wireplumber.muted {
+  color: @muted;
+}
+
+#pulseaudio.source-muted {
+  color: @red;
+}
+
+#mpris,
+#custom-media,
+#cava {
+  color: @cyan;
+}
+
+#mpris.paused {
+  color: @muted;
+}
+
+#language,
+#keyboard-state {
+  color: @light_foreground;
+}
+
+#keyboard-state > label.locked {
+  color: @accent;
+}
+
+#idle_inhibitor {
+  color: @muted;
+}
+
+#idle_inhibitor.activated {
+  color: @yellow;
+}
+
+#power-profiles-daemon.performance {
+  color: @red;
+}
+
+#power-profiles-daemon.balanced {
+  color: @blue;
+}
+
+#power-profiles-daemon.power-saver {
+  color: @green;
+}
+
+#privacy-item {
+  padding: 0 4px;
+  color: @background;
+}
+
+#privacy-item.screenshare {
+  background-color: @orange;
+}
+
+#privacy-item.audio-in {
+  background-color: @red;
+}
+
+#privacy-item.audio-out {
+  background-color: @blue;
+}
+
+#systemd-failed-units.degraded {
+  color: @red;
+}
+
+#custom-updates {
+  color: @yellow;
+}
+
+#custom-power {
+  color: @accent;
+}
+
+#custom-power:hover {
+  background-color: @accent;
+  color: @background;
+}
+
+/* ── Battery ───────────────────────────────────────────────────────── */
+
+#battery,
+#upower {
+  color: @green;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @cyan;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+@keyframes blood-blink {
+  to {
+    background-color: @red;
+    color: @background;
+  }
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  animation-name: blood-blink;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* ── Tray ──────────────────────────────────────────────────────────── */
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background-color: @accent;
+}
+
+#tray menu {
+  background-color: @darker_background;
+  color: @foreground;
+  border: 1px solid @selection;
+}
+
+#tray menu menuitem:hover {
+  background-color: @selection;
+  color: @bright_foreground;
+}
+
+/* ── Groups & drawers ──────────────────────────────────────────────── */
+
+#group-hardware,
+#group-power {
+  padding: 0;
+}
+
+.drawer-child {
+  background-color: @dark_background;
+}

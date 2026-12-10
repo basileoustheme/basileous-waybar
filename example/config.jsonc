@@ -1,0 +1,92 @@
+// Basileous for Waybar — example config (Hyprland)
+// Swap "hyprland/*" for "sway/*", "niri/*" or "river/*" on other compositors.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 0,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/submap", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "mpris",
+    "cpu",
+    "memory",
+    "temperature",
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "backlight",
+    "battery",
+    "tray"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate",
+    "persistent-workspaces": { "*": 5 }
+  },
+
+  "hyprland/window": {
+    "max-length": 60,
+    "separate-outputs": true
+  },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#ff4d6d'><b>{}</b></span>"
+      }
+    }
+  },
+
+  "mpris": {
+    "format": "󰝚 {artist} — {title}",
+    "format-paused": "󰏤 {artist} — {title}",
+    "max-length": 40
+  },
+
+  "cpu": { "format": "󰻠 {usage}%", "interval": 5 },
+  "memory": { "format": "󰍛 {percentage}%", "interval": 5 },
+
+  "temperature": {
+    "critical-threshold": 85,
+    "format": "󰔏 {temperatureC}°C"
+  },
+
+  "network": {
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-disconnected": "󰤭 offline",
+    "tooltip-format": "{ifname} · {ipaddr}/{cidr}"
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-connected": "󰂱 {num_connections}"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+    "on-click": "pavucontrol"
+  },
+
+  "backlight": {
+    "format": "󰃠 {percent}%"
+  },
+
+  "battery": {
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+
+  "tray": { "spacing": 8 }
+}
